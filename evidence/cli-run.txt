@@ -1,0 +1,5 @@
+{
+  "input_records": 160,
+  "customer_count": 5,
+  "output_path": "customer-summary.csv"
+}

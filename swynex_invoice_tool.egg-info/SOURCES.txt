@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+invoice_tool/__init__.py
+invoice_tool/cli.py
+invoice_tool/processor.py
+swynex_invoice_tool.egg-info/PKG-INFO
+swynex_invoice_tool.egg-info/SOURCES.txt
+swynex_invoice_tool.egg-info/dependency_links.txt
+swynex_invoice_tool.egg-info/entry_points.txt
+swynex_invoice_tool.egg-info/requires.txt
+swynex_invoice_tool.egg-info/top_level.txt
+tests/test_processor.py

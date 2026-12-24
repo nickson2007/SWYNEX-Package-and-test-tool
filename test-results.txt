@@ -1,0 +1,4 @@
+Command: python -m pytest -q
+Observed result: [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                     [100%][0m
+[32m[32m[1m4 passed[0m[32m in 0.41s[0m[0m
+Exit code: 0

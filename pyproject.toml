@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swynex-invoice-tool"
+version = "1.0.0"
+description = "Packaged invoice CSV processor and customer-wise reporting API for a simulated internship project"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "fastapi>=0.110", "uvicorn>=0.27", "pydantic>=2.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+invoice-tool = "invoice_tool.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["invoice_tool*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "."]

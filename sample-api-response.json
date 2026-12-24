@@ -1,0 +1,46 @@
+{
+  "source": "practice-data.csv",
+  "customer_count": 5,
+  "reports": [
+    {
+      "customer_code": "Customer Code 1",
+      "invoice_count": 32,
+      "total_quantity": 178,
+      "subtotal": 47906.0,
+      "tax_amount": 5450.14,
+      "total_amount": 53356.14
+    },
+    {
+      "customer_code": "Customer Code 2",
+      "invoice_count": 32,
+      "total_quantity": 215,
+      "subtotal": 59406.0,
+      "tax_amount": 6056.93,
+      "total_amount": 65462.93
+    },
+    {
+      "customer_code": "Customer Code 3",
+      "invoice_count": 32,
+      "total_quantity": 216,
+      "subtotal": 56764.0,
+      "tax_amount": 4918.99,
+      "total_amount": 61682.99
+    },
+    {
+      "customer_code": "Customer Code 4",
+      "invoice_count": 32,
+      "total_quantity": 156,
+      "subtotal": 43976.0,
+      "tax_amount": 3942.89,
+      "total_amount": 47918.89
+    },
+    {
+      "customer_code": "Customer Code 5",
+      "invoice_count": 32,
+      "total_quantity": 197,
+      "subtotal": 50767.0,
+      "tax_amount": 5224.61,
+      "total_amount": 55991.61
+    }
+  ]
+}

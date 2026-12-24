@@ -1,0 +1,10 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal supplied dataset (160 rows),160 records processed; 5 customer summaries; output CSV created,CLI reports input_records=160 and customer_count=5; output CSV exists and invoice_count sums to 160,PASS,cli-run.txt; test-results.txt; ../customer-summary.csv
+T02,Missing input file,Clear validation error; no output created,InvoiceDataError: Input file not found,PASS,test-results.txt (test_missing_file_is_rejected)
+T03,Missing required CSV columns,Reject input and name missing columns,InvoiceDataError: Missing required columns,PASS,test-results.txt (test_missing_column_is_rejected)
+T04,Tax rate above 100,Reject invalid tax rate,InvoiceDataError: tax_rate must be between 0 and 100,PASS,test-results.txt (test_invalid_tax_is_rejected)
+T05,Duplicate invoice ID,Reject duplicate invoice identifiers,InvoiceDataError: Duplicate invoice_id values are not allowed,PASS,test-results.txt (test_duplicate_invoice_id_is_rejected)
+T06,API empty JSON array,HTTP 400 with non-empty input message,HTTP 400 returned,PASS,test-results.txt (test_empty_input_returns_clear_error)
+T07,API normal JSON input,HTTP 200; 160 invoices and 5 customers,HTTP 200; 160 invoices and 5 customers,PASS,test-results.txt (test_normal_input_returns_customer_summary)
+T08,API invalid tax rate,HTTP 422 validation response,HTTP 422 returned,PASS,test-results.txt (test_invalid_tax_rate_returns_validation_error)
+T09,API GET supplied CSV,HTTP 200; 5 customer summaries,HTTP 200; customer_count=5,PASS,test-results.txt (test_get_endpoint_reads_supplied_csv)

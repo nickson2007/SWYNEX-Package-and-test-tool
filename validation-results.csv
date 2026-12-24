@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (160 supplied mock records),HTTP 200; 160 invoices summarized across 5 customers,HTTP 200; invoice_count=160; customer_count=5; grouped invoice counts sum to 160,PASS,pytest test_normal_input_returns_customer_summary; response in sample-api-response.json
+T02,Missing or empty input (empty JSON array),HTTP 400 with clear non-empty-input error,HTTP 400; detail: Invoice input must be a non-empty JSON array.,PASS,pytest test_empty_input_returns_clear_error
+T03,Constraint violation (tax_rate=125; allowed 0-100),HTTP 422 validation error identifying invalid invoice row,HTTP 422; Invalid invoice record; tax_rate must be <=100,PASS,pytest test_invalid_tax_rate_returns_validation_error
+T04,GET default report from supplied CSV,HTTP 200; 5 customer summaries,HTTP 200; customer_count=5,PASS,pytest test_get_endpoint_reads_supplied_csv

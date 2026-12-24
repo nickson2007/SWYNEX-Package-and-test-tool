@@ -1,0 +1,33 @@
+{
+  "normal_get": {
+    "method": "GET",
+    "path": "/reports/customers",
+    "expected_status": 200,
+    "result_summary": "5 customers; 160 invoices total"
+  },
+  "empty_post": {
+    "method": "POST",
+    "path": "/reports/customers",
+    "body": [],
+    "expected_status": 400,
+    "result": {
+      "detail": "Invoice input must be a non-empty JSON array."
+    }
+  },
+  "invalid_tax_post": {
+    "method": "POST",
+    "path": "/reports/customers",
+    "body": [
+      {
+        "invoice_id": "DEMO-001",
+        "date": "2026-01-01",
+        "customer_code": "Demo Customer",
+        "quantity": 2,
+        "unit_price": 100,
+        "tax_rate": 125
+      }
+    ],
+    "expected_status": 422,
+    "result_summary": "Invalid invoice record; tax_rate outside 0\u2013100"
+  }
+}
